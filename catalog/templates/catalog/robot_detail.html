@@ -1,0 +1,167 @@
+{% extends "catalog/base.html" %}
+
+{% block title %}{{ robot.name }} - Robot Catalog{% endblock %}
+
+{% block content %}
+    <article class="detail-layout">
+        <section class="detail-hero">
+            <div class="detail-media">
+                {% if robot.preview_image_url %}
+                    <img src="{{ robot.preview_image_url }}" alt="{{ robot.name }}">
+                {% else %}
+                    <div class="image-placeholder detail-placeholder">
+                        <span>BOT</span>
+                        <p>No preview image</p>
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="detail-summary">
+                <p class="eyebrow"><span class="mini-icon">ID</span> Robot Profile</p>
+                <h1>{{ robot.name }}</h1>
+                <p>{{ robot.short_description }}</p>
+                <div class="summary-actions">
+                    <span class="badge">{{ robot.get_robot_type_display }}</span>
+                    {% if robot.is_available %}
+                        <span class="status status-available">Available</span>
+                    {% else %}
+                        <span class="status status-unavailable">Not available</span>
+                    {% endif %}
+                </div>
+            </div>
+        </section>
+
+        <div class="detail-grid">
+            <section class="info-card">
+                <h2><span class="heading-icon">CFG</span> Robot Information</h2>
+                <dl class="info-grid">
+                    <div>
+                        <dt>Slug</dt>
+                        <dd>{{ robot.slug }}</dd>
+                    </div>
+                    <div>
+                        <dt>Type</dt>
+                        <dd>{{ robot.get_robot_type_display }}</dd>
+                    </div>
+                    <div>
+                        <dt>Price</dt>
+                        <dd>${{ robot.price }}</dd>
+                    </div>
+                    <div>
+                        <dt>Release date</dt>
+                        <dd>{{ robot.release_date }}</dd>
+                    </div>
+                    <div>
+                        <dt>Created at</dt>
+                        <dd>{{ robot.created_at }}</dd>
+                    </div>
+                </dl>
+            </section>
+
+            <section class="info-card">
+                <h2><span class="heading-icon">MFG</span> Manufacturer</h2>
+                <dl class="info-grid">
+                    <div>
+                        <dt>Name</dt>
+                        <dd>{{ robot.manufacturer.name }}</dd>
+                    </div>
+                    <div>
+                        <dt>Country</dt>
+                        <dd>{{ robot.manufacturer.country }}</dd>
+                    </div>
+                    <div>
+                        <dt>Founded</dt>
+                        <dd>{{ robot.manufacturer.founded_year }}</dd>
+                    </div>
+                    <div>
+                        <dt>Status</dt>
+                        <dd>
+                            {% if robot.manufacturer.is_active %}
+                                Active
+                            {% else %}
+                                Inactive
+                            {% endif %}
+                        </dd>
+                    </div>
+                </dl>
+
+                {% if robot.manufacturer.website %}
+                    <p>
+                        <a class="text-link" href="{{ robot.manufacturer.website }}">
+                            Visit manufacturer website
+                        </a>
+                    </p>
+                {% endif %}
+                <p>{{ robot.manufacturer.description }}</p>
+            </section>
+        </div>
+
+        <section class="info-card">
+            <h2><span class="heading-icon">CAT</span> Categories</h2>
+            {% if robot.categories.all %}
+                <div class="chip-list">
+                    {% for category in robot.categories.all %}
+                        <span class="chip">{{ category.name }}</span>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p>This robot has not been assigned to any categories yet.</p>
+            {% endif %}
+        </section>
+
+        <section class="info-card">
+            <h2><span class="heading-icon">DOC</span> Technical Profile</h2>
+            {% if profile %}
+                <div class="profile-table" role="table" aria-label="Technical profile">
+                    <div role="row">
+                        <span role="cell">Weight</span>
+                        <strong role="cell">{{ profile.weight_kg }} kg</strong>
+                    </div>
+                    <div role="row">
+                        <span role="cell">Height</span>
+                        <strong role="cell">{{ profile.height_cm }} cm</strong>
+                    </div>
+                    <div role="row">
+                        <span role="cell">Battery life</span>
+                        <strong role="cell">{{ profile.battery_life_hours }} hours</strong>
+                    </div>
+                    <div role="row">
+                        <span role="cell">AI enabled</span>
+                        <strong role="cell">
+                            {% if profile.ai_enabled %}
+                                Yes
+                            {% else %}
+                                No
+                            {% endif %}
+                        </strong>
+                    </div>
+                    <div role="row">
+                        <span role="cell">Autonomy level</span>
+                        <strong role="cell">{{ profile.get_autonomy_level_display }}</strong>
+                    </div>
+                </div>
+                <div class="notes-box">
+                    <strong>Technical notes</strong>
+                    <p>
+                        {% if profile.technical_notes %}
+                            {{ profile.technical_notes }}
+                        {% else %}
+                            No technical notes have been added.
+                        {% endif %}
+                    </p>
+                </div>
+            {% else %}
+                <div class="empty-state compact">
+                    <span>DOC</span>
+                    <p>No technical profile has been added for this robot yet.</p>
+                </div>
+            {% endif %}
+        </section>
+    </article>
+
+    <p class="back-link">
+        <a class="button button-secondary" href="{% url 'catalog:robot_list' %}">
+            Back to all robots
+        </a>
+    </p>
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends "catalog/base.html" %}
+
+{% block title %}Robots - Robot Catalog{% endblock %}
+
+{% block content %}
+    <section class="page-intro">
+        <p class="eyebrow"><span class="mini-icon">RX</span> Explore Machines</p>
+        <h1>Robots</h1>
+        <p>Browse every robot currently stored in the catalog.</p>
+    </section>
+
+    {% if robots %}
+        <section class="robot-grid">
+            {% for robot in robots %}
+                <article class="robot-card">
+                    <div class="card-media">
+                        {% if robot.preview_image_url %}
+                            <img src="{{ robot.preview_image_url }}" alt="{{ robot.name }}">
+                        {% else %}
+                            <div class="image-placeholder">
+                                <span>BOT</span>
+                                <p>No image yet</p>
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="card-body">
+                        <div class="card-title-row">
+                            <h2>{{ robot.name }}</h2>
+                            <span class="badge">{{ robot.get_robot_type_display }}</span>
+                        </div>
+
+                        <p>{{ robot.short_description }}</p>
+
+                        <dl class="meta-list">
+                            <div>
+                                <dt>Manufacturer</dt>
+                                <dd>{{ robot.manufacturer.name }}</dd>
+                            </div>
+                            <div>
+                                <dt>Price</dt>
+                                <dd>${{ robot.price }}</dd>
+                            </div>
+                            <div>
+                                <dt>Release</dt>
+                                <dd>{{ robot.release_date }}</dd>
+                            </div>
+                        </dl>
+
+                        <div class="card-actions">
+                            {% if robot.is_available %}
+                                <span class="status status-available">Available</span>
+                            {% else %}
+                                <span class="status status-unavailable">Not available</span>
+                            {% endif %}
+                            <a class="button button-small" href="{% url 'catalog:robot_detail' robot.slug %}">
+                                Details
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            {% endfor %}
+        </section>
+    {% else %}
+        <section class="empty-state">
+            <span>BOT</span>
+            <h2>No robots yet</h2>
+            <p>No robots have been added to the catalog yet.</p>
+            <a class="button button-primary" href="{% url 'catalog:robot_create' %}">
+                Add the first robot
+            </a>
+        </section>
+    {% endif %}
+{% endblock %}

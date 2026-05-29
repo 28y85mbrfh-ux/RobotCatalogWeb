@@ -1,0 +1,48 @@
+{% extends "catalog/base.html" %}
+
+{% block title %}Add Robot - Robot Catalog{% endblock %}
+
+{% block content %}
+    <section class="page-intro">
+        <p class="eyebrow"><span class="mini-icon">ADD</span> New Entry</p>
+        <h1>Add Robot</h1>
+        <p>Register a new robot with its manufacturer, categories, pricing, and launch details.</p>
+    </section>
+
+    <section class="form-panel">
+        <form class="robot-form" method="post">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <section class="form-alert">
+                    <h2>Form errors</h2>
+                    {{ form.non_field_errors }}
+                </section>
+            {% endif %}
+
+            {% for field in form %}
+                <div class="form-field{% if field.errors %} has-error{% endif %}">
+                    {{ field.label_tag }}
+                    {{ field }}
+
+                    {% if field.help_text %}
+                        <small>{{ field.help_text }}</small>
+                    {% endif %}
+
+                    {% if field.errors %}
+                        <div class="field-errors">
+                            {{ field.errors }}
+                        </div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+            <div class="form-actions">
+                <button class="button button-primary" type="submit">Add Robot</button>
+                <a class="button button-secondary" href="{% url 'catalog:robot_list' %}">
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </section>
+{% endblock %}

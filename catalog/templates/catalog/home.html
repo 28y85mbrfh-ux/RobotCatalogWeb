@@ -1,0 +1,51 @@
+{% extends "catalog/base.html" %}
+
+{% block title %}Home - Robot Catalog{% endblock %}
+
+{% block content %}
+    <section class="hero-section">
+        <div class="hero-content">
+            <p class="eyebrow"><span class="mini-icon">BOT</span> University Catalog</p>
+            <h1>Robot Catalog</h1>
+            <p class="hero-copy">
+                Explore a curated robot database with manufacturers,
+                categories, technical profiles, pricing, and availability.
+            </p>
+            <div class="button-row">
+                <a class="button button-primary" href="{% url 'catalog:robot_list' %}">
+                    Browse Robots
+                </a>
+                <a class="button button-secondary" href="{% url 'catalog:robot_create' %}">
+                    Add Robot
+                </a>
+            </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+            <span>AI</span>
+        </div>
+    </section>
+
+    <section class="section-block">
+        <div class="section-heading">
+            <p class="eyebrow"><span class="mini-icon">01</span> Live Summary</p>
+            <h2>Catalog Snapshot</h2>
+        </div>
+        <div class="stats-grid">
+            <article class="stat-card">
+                <span class="stat-icon">BOT</span>
+                <strong>{{ robot_count }}</strong>
+                <span>Total Robots</span>
+            </article>
+            <article class="stat-card">
+                <span class="stat-icon">MFG</span>
+                <strong>{{ manufacturer_count }}</strong>
+                <span>Manufacturers</span>
+            </article>
+            <article class="stat-card">
+                <span class="stat-icon">CAT</span>
+                <strong>{{ category_count }}</strong>
+                <span>Categories</span>
+            </article>
+        </div>
+    </section>
+{% endblock %}
